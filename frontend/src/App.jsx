@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import axios from 'axios';
 import TaskBoard from './components/TaskBoard';
 import TaskForm from './components/TaskForm';
@@ -10,6 +10,7 @@ function App() {
   const [tasks, setTasks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const modalRef = useRef(null);
 
   const fetchTasks = async () => {
     try {
@@ -68,7 +69,7 @@ function App() {
             TaskMaster
           </h1>
           <button
-            onClick={() => document.getElementById('new-task-modal').showModal()}
+            onClick={() => modalRef.current.showModal()}
             className="flex items-center gap-2 bg-white text-indigo-600 px-4 py-2 rounded-lg font-medium hover:bg-gray-100 transition-colors shadow-sm"
           >
             <MdAddTask className="text-lg" />
@@ -98,10 +99,10 @@ function App() {
         )}
       </main>
 
-      <dialog id="new-task-modal" className="modal p-0 rounded-xl shadow-2xl backdrop:bg-gray-800/50 backdrop:backdrop-blur-sm">
+      <dialog ref={modalRef} id="new-task-modal" className="modal p-0 rounded-xl shadow-2xl backdrop:bg-gray-800/50 backdrop:backdrop-blur-sm">
         <TaskForm 
            onSubmit={handleCreateTask} 
-           onClose={() => document.getElementById('new-task-modal').close()} 
+           onClose={() => modalRef.current.close()} 
         />
       </dialog>
     </div>

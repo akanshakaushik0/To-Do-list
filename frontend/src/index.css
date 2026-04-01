@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+body {
+  font-family: inherit;
+  background-color: #f3f4f6; /* bg-gray-100 */
+}
